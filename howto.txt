@@ -1,0 +1,45 @@
+HOW TO USE IN EXAM (CRITICAL)
+
+You asked this — this is the MOST IMPORTANT part.
+
+🧩 STEP-BY-STEP IN ANDROID STUDIO
+1. Create project
+Empty Activity
+2. Create new activities
+
+Right click → New → Activity → Empty Activity
+
+Create:
+
+SecondActivity
+ThirdActivity
+FourthActivity
+FifthActivity
+3. Replace XML
+
+Open:
+
+res/layout/activity_second.xml
+
+👉 delete everything → paste your code
+
+4. Replace Java
+
+Open:
+
+SecondActivity.java
+
+👉 replace inside onCreate
+
+5. Fix IDs
+
+Make sure:
+
+findViewById(R.id.etName)
+
+matches XML:
+
+android:id="@+id/etName"
+6. Run once
+
+Even if crashes → fine

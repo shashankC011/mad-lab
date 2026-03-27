@@ -1,0 +1,370 @@
+MainActivity → Screen1 (2 buttons)
+SecondActivity → Screen2 (inputs)
+ThirdActivity → Screen3 (table/menu)
+FourthActivity → Screen4 (spinner + date + time + dialog)
+FifthActivity → Screen5 (display summary)
+
+PROJECT STRUCTURE: 
+app/
+ ├── java/com/yourpackage/
+ │    ├── MainActivity.java
+ │    ├── SecondActivity.java
+ │    ├── ThirdActivity.java
+ │    ├── FourthActivity.java
+ │    ├── FifthActivity.java
+ │
+ └── res/layout/
+      ├── activity_main.xml
+      ├── activity_second.xml
+      ├── activity_third.xml
+      ├── activity_fourth.xml
+      ├── activity_fifth.xml
+
+🔥 1. MainActivity (Screen 1)
+
+public class MainActivity extends AppCompatActivity {
+
+    Button btn1, btn2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        btn1 = findViewById(R.id.btn1);
+        btn2 = findViewById(R.id.btn2);
+
+        // Go to Screen 2
+        btn1.setOnClickListener(v -> {
+            startActivity(new Intent(this, SecondActivity.class));
+        });
+
+        // Go to Screen 3
+        btn2.setOnClickListener(v -> {
+            startActivity(new Intent(this, ThirdActivity.class));
+        });
+    }
+}
+
+🔥 2. SecondActivity (Screen 2 – INPUTS)
+public class SecondActivity extends AppCompatActivity {
+
+    EditText etName, etId, etEmail;
+    Switch switch1;
+    RadioGroup radioGroup;
+    Button nextBtn;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        etName = findViewById(R.id.etName);
+        etId = findViewById(R.id.etId);
+        etEmail = findViewById(R.id.etEmail);
+        switch1 = findViewById(R.id.switch1);
+        radioGroup = findViewById(R.id.radioGroup);
+        nextBtn = findViewById(R.id.nextBtn);
+
+        nextBtn.setOnClickListener(v -> {
+
+            String name = etName.getText().toString();
+            String id = etId.getText().toString();
+            String email = etEmail.getText().toString();
+            boolean isVirtual = switch1.isChecked();
+
+            int selectedId = radioGroup.getCheckedRadioButtonId();
+            RadioButton rb = findViewById(selectedId);
+            String role = rb.getText().toString();
+
+            Intent i = new Intent(this, FourthActivity.class);
+            i.putExtra("name", name);
+            i.putExtra("id", id);
+            i.putExtra("email", email);
+            i.putExtra("virtual", isVirtual);
+            i.putExtra("role", role);
+
+            startActivity(i);
+        });
+    }
+}
+
+🔥 3. FourthActivity (Screen 4 – Spinner + Date + Time + Dialog)
+public class FourthActivity extends AppCompatActivity {
+
+    Spinner spinner;
+    TextView dateTv, timeTv;
+    Button submitBtn;
+
+    String date = "", time = "";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_fourth);
+
+        spinner = findViewById(R.id.spinner);
+        dateTv = findViewById(R.id.dateTv);
+        timeTv = findViewById(R.id.timeTv);
+        submitBtn = findViewById(R.id.submitBtn);
+
+        // Spinner
+        String[] domains = {"AI", "Web", "Cloud"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, domains);
+        spinner.setAdapter(adapter);
+
+        // Date Picker
+        dateTv.setOnClickListener(v -> {
+            DatePickerDialog dp = new DatePickerDialog(this,
+                (view, year, month, day) -> {
+                    date = day + "/" + (month+1) + "/" + year;
+                    dateTv.setText(date);
+                }, 2024, 0, 1);
+            dp.show();
+        });
+
+        // Time Picker
+        timeTv.setOnClickListener(v -> {
+            TimePickerDialog tp = new TimePickerDialog(this,
+                (view, hour, min) -> {
+                    time = hour + ":" + min;
+                    timeTv.setText(time);
+                }, 12, 0, true);
+            tp.show();
+        });
+
+        submitBtn.setOnClickListener(v -> {
+
+            String domain = spinner.getSelectedItem().toString();
+
+            Intent prev = getIntent();
+
+            new AlertDialog.Builder(this)
+                .setTitle("Confirm")
+                .setMessage("Confirm all data?")
+                .setPositiveButton("OK", (d, w) -> {
+
+                    Intent i = new Intent(this, FifthActivity.class);
+
+                    // pass previous + new data
+                    i.putExtra("name", prev.getStringExtra("name"));
+                    i.putExtra("id", prev.getStringExtra("id"));
+                    i.putExtra("email", prev.getStringExtra("email"));
+                    i.putExtra("role", prev.getStringExtra("role"));
+                    i.putExtra("virtual", prev.getBooleanExtra("virtual", false));
+
+                    i.putExtra("domain", domain);
+                    i.putExtra("date", date);
+                    i.putExtra("time", time);
+
+                    startActivity(i);
+                })
+                .show();
+        });
+    }
+}
+
+🔥 4. FifthActivity (Screen 5 – DISPLAY)
+public class FifthActivity extends AppCompatActivity {
+
+    TextView tv;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_fifth);
+
+        tv = findViewById(R.id.tv);
+
+        Intent i = getIntent();
+
+        String data =
+            "Name: " + i.getStringExtra("name") +
+            "\nID: " + i.getStringExtra("id") +
+            "\nEmail: " + i.getStringExtra("email") +
+            "\nRole: " + i.getStringExtra("role") +
+            "\nVirtual: " + i.getBooleanExtra("virtual", false) +
+            "\nDomain: " + i.getStringExtra("domain") +
+            "\nDate: " + i.getStringExtra("date") +
+            "\nTime: " + i.getStringExtra("time");
+
+        tv.setText(data);
+    }
+}
+
+🔥 5. ThirdActivity (Screen 3 – SIMPLE VERSION)
+public class ThirdActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_third);
+    }
+}
+
+
+
+XML:
+
+
+🔹 activity_main.xml (Screen 1)
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btn1"
+        android:text="Go to Screen 2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btn2"
+        android:text="Go to Screen 3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+🔹 activity_second.xml (Inputs)
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <EditText
+        android:id="@+id/etName"
+        android:hint="Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/etId"
+        android:hint="ID"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/etEmail"
+        android:hint="Email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Switch
+        android:id="@+id/switch1"
+        android:text="Virtual Mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RadioButton android:text="Student"/>
+        <RadioButton android:text="Faculty"/>
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/nextBtn"
+        android:text="Next"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+</ScrollView>
+🔹 activity_fourth.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/dateTv"
+        android:text="Select Date"
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/timeTv"
+        android:text="Select Time"
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/submitBtn"
+        android:text="Submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+🔹 activity_fifth.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/tv"
+        android:textSize="18sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+
+🔹 activity_third.xml (Table Layout)
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TableRow>
+        <TextView android:text="Name"/>
+        <TextView android:text="ID"/>
+    </TableRow>
+
+    <TableRow>
+        <TextView android:text="John"/>
+        <TextView android:text="101"/>
+    </TableRow>
+
+</TableLayout>
+⚙️ PART 3 — IMPORTANT: ANDROIDMANIFEST.xml
+
+👉 THIS IS WHERE MOST PEOPLE LOSE MARKS
+
+Add all activities:
+
+<application ... >
+
+    <activity android:name=".FifthActivity"/>
+    <activity android:name=".FourthActivity"/>
+    <activity android:name=".ThirdActivity"/>
+    <activity android:name=".SecondActivity"/>
+    <activity android:name=".MainActivity">
+
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent-filter>
+
+    </activity>
+
+</application>

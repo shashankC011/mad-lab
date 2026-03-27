@@ -1,0 +1,122 @@
+🧠 🔥 FINAL SUPER-MAPPING (THIS IS GOLD)
+Input forms → EditText / CheckBox / Radio / Spinner
+Display list → ListView / TableLayout
+Confirm action → AlertDialog / Toast
+Move screens → Intent
+Go back → finish()
+Dropdown → Spinner / AutoComplete
+Validation → setError()
+Multi-screen data → getIntent + putExtra again
+
+🔥 🧩 MODULE 1 — CHECKBOX (very common variant)
+XML
+<CheckBox
+    android:id="@+id/check1"
+    android:text="Accept Terms"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"/>
+Java
+CheckBox cb = findViewById(R.id.check1);
+boolean checked = cb.isChecked();
+
+👉 Use when:
+
+multiple selections / yes-no alternative
+
+🔥 🧩 MODULE 2 — MULTIPLE CHECKBOX VALUES
+String result = "";
+
+if(cb1.isChecked()) result += "Option1 ";
+if(cb2.isChecked()) result += "Option2 ";
+🔥 🧩 MODULE 3 — LISTVIEW (VERY IMPORTANT ALT TO TABLE)
+XML
+<ListView
+    android:id="@+id/listView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>
+Java
+ListView lv = findViewById(R.id.listView);
+
+String[] arr = {"Item1", "Item2", "Item3"};
+
+ArrayAdapter<String> adapter =
+    new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, arr);
+
+lv.setAdapter(adapter);
+
+👉 If they say:
+
+“display list” → use this
+
+🔥 🧩 MODULE 4 — TOAST (small message)
+Toast.makeText(this, "Submitted!", Toast.LENGTH_SHORT).show();
+
+👉 Sometimes instead of dialog
+
+🔥 🧩 MODULE 5 — PASSING ALL DATA CLEANLY (IMPORTANT)
+
+Instead of repeating:
+
+Intent i = new Intent(this, Next.class);
+i.putExtra("name", name);
+i.putExtra("id", id);
+...
+startActivity(i);
+
+👉 ALWAYS follow same pattern
+
+🔥 🧩 MODULE 6 — BACK BUTTON
+finish();
+
+👉 returns to previous screen
+
+🔥 🧩 MODULE 7 — IMAGE (rare but possible)
+XML
+<ImageView
+    android:id="@+id/img"
+    android:layout_width="100dp"
+    android:layout_height="100dp"/>
+Java
+img.setImageResource(R.drawable.ic_launcher);
+🔥 🧩 MODULE 8 — AUTO COMPLETE (spinner alternative)
+XML
+<AutoCompleteTextView
+    android:id="@+id/auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+Java
+String[] arr = {"AI","Web","Cloud"};
+
+ArrayAdapter<String> adapter =
+    new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, arr);
+
+auto.setAdapter(adapter);
+🔥 🧩 MODULE 9 — SIMPLE VALIDATION (VERY COMMON)
+if(name.isEmpty()){
+    etName.setError("Enter name");
+    return;
+}
+
+👉 Adds marks easily
+
+🔥 🧩 MODULE 10 — MULTI-ACTIVITY DATA FLOW (IMPORTANT PATTERN)
+Screen2 → send → Screen4 → send again → Screen5
+
+👉 Always:
+
+get previous intent
+resend data forward
+Intent prev = getIntent();
+
+i.putExtra("name", prev.getStringExtra("name"));
+🔥 🧩 MODULE 11 — MENU + NAVIGATION
+if(item.getItemId() == R.id.guidelines){
+    startActivity(new Intent(this, ThirdActivity.class));
+}
+🔥 🧩 MODULE 12 — SCROLLVIEW (IMPORTANT)
+
+If many inputs:
+
+<ScrollView>
+   <LinearLayout> ... </LinearLayout>
+</ScrollView>

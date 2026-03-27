@@ -1,0 +1,158 @@
+ CORE COMMANDS (MEMORIZE THIS SECTION)
+// MOVE TO NEXT SCREEN
+Intent i = new Intent(this, NextActivity.class);
+startActivity(i);
+
+// SEND DATA
+i.putExtra("key", value);
+
+// RECEIVE DATA
+String val = getIntent().getStringExtra("key");
+
+// DISPLAY
+textView.setText(val);
+
+
+
+
+QUESTION → WHAT TO USE
+Go to another screen → Intent
+Take input → EditText
+Yes/No → Switch / CheckBox
+Select one → RadioGroup
+Dropdown → Spinner
+Pick date → DatePickerDialog
+Pick time → TimePickerDialog
+Show popup → AlertDialog
+Display result → TextView
+Table → TableLayout
+Menu → onCreateOptionsMenu
+
+COMMON MISTAKES (AVOID THESE)
+❌ Forgot to add activity in Manifest
+❌ ID mismatch (etName vs etname)
+❌ Forgot getIntent()
+❌ Using wrong key in putExtra/getExtra
+❌ Null radio selection (no option selected)
+
+🧠 5. MOST COMMON MISTAKES (AVOID THESE = FREE MARKS)
+❌ 1. Forgot Manifest
+
+👉 ALWAYS add:
+
+<activity android:name=".SecondActivity"/>
+❌ 2. ID mismatch
+findViewById(R.id.etName)
+
+must match XML:
+
+android:id="@+id/etName"
+❌ 3. Wrong key
+putExtra("name", name)
+getStringExtra("name") ✅
+
+NOT:
+
+getStringExtra("Name") ❌
+❌ 4. Null RadioButton
+
+👉 If not selected → crash
+
+Solution:
+
+if(selectedId != -1)
+
+
+
+
+🧱 🔌 INPUT BLOCKS
+✏️ EditText (TEXT INPUT)
+String name = etName.getText().toString();
+🔘 Radio Button (ONE OPTION)
+int id = radioGroup.getCheckedRadioButtonId();
+RadioButton rb = findViewById(id);
+String role = rb.getText().toString();
+🔄 Switch (TRUE/FALSE)
+boolean val = switch1.isChecked();
+☑️ CheckBox
+boolean checked = checkBox.isChecked();
+📦 📤 INTENT DATA TYPES
+i.putExtra("name", "Shashank");        // String
+i.putExtra("age", 20);                // int
+i.putExtra("flag", true);             // boolean
+Receiving:
+String name = i.getStringExtra("name");
+int age = i.getIntExtra("age", 0);
+boolean flag = i.getBooleanExtra("flag", false);
+📜 📋 SPINNER (DROPDOWN)
+String[] arr = {"AI", "Web", "Cloud"};
+
+ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+    android.R.layout.simple_spinner_item, arr);
+
+spinner.setAdapter(adapter);
+
+// GET VALUE
+String val = spinner.getSelectedItem().toString();
+📅 ⏰ PICKERS
+📅 Date Picker
+DatePickerDialog dp = new DatePickerDialog(this,
+    (view, year, month, day) -> {
+        String date = day + "/" + (month+1) + "/" + year;
+    }, 2024, 0, 1);
+
+dp.show();
+⏰ Time Picker
+TimePickerDialog tp = new TimePickerDialog(this,
+    (view, hour, min) -> {
+        String time = hour + ":" + min;
+    }, 12, 0, true);
+
+tp.show();
+🚨 ⚠️ ALERT DIALOG (POPUP)
+new AlertDialog.Builder(this)
+    .setTitle("Confirm")
+    .setMessage("Are you sure?")
+    .setPositiveButton("OK", (d, w) -> {
+        // ACTION HERE
+    })
+    .setNegativeButton("Cancel", null)
+    .show();
+🧾 📊 DISPLAY OUTPUT
+textView.setText(
+    "Name: " + name +
+    "\nID: " + id +
+    "\nEmail: " + email
+);
+🧱 📐 TABLE LAYOUT (BASIC)
+<TableLayout>
+    <TableRow>
+        <TextView android:text="Name"/>
+        <TextView android:text="ID"/>
+    </TableRow>
+
+    <TableRow>
+        <TextView android:text="Shashank"/>
+        <TextView android:text="101"/>
+    </TableRow>
+</TableLayout>
+
+🍔 📋 OPTIONS MENU
+menu.xml
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/guidelines" android:title="Guidelines"/>
+</menu>
+Java
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    getMenuInflater().inflate(R.menu.menu, menu);
+    return true;
+}
+
+@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    if (item.getItemId() == R.id.guidelines) {
+        // do something
+    }
+    return true;
+}
