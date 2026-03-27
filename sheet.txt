@@ -1,4 +1,6 @@
- CORE COMMANDS (MEMORIZE THIS SECTION)
+https://github.com/archxit/MAD-LAB
+
+CORE COMMANDS (MEMORIZE THIS SECTION)
 // MOVE TO NEXT SCREEN
 Intent i = new Intent(this, NextActivity.class);
 startActivity(i);
